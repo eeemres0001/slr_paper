@@ -1,0 +1,302 @@
+\documentclass[a4paper,twoside]{article}
+
+\usepackage{epsfig}
+\usepackage{subcaption}
+\usepackage{calc}
+\usepackage{amssymb}
+\usepackage{amstext}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{multicol}
+\usepackage{pslatex}
+\usepackage{apalike}
+\usepackage{algorithm2e}
+\usepackage[bottom]{footmisc}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{SCITEPRESS}
+
+\begin{document}
+
+\title{Immersive Virtual Reality for Algorithm Visualization: A PRISMA Systematic Literature Review}
+
+\author{\authorname{Euripides Vrachnos\sup{1}\orcidAuthor{0000-0002-1022-1267} and Maria Rangoussi\sup{1}\orcidAuthor{0000-0000-0000-0000}}
+\affiliation{\sup{1}Department of Electrical and Electronics Engineering, University of West Attica, Athens, Greece}
+\email{\{eeemres-0001, rangoussi\}@uniwa.gr}
+}
+
+\keywords{Immersive Virtual Reality, Algorithm Visualization, Data Structures, Systematic Literature Review, PRISMA, Computer Science Education.}
+
+\abstract{This paper presents a systematic literature review (SLR) on the use of immersive virtual reality (I-VR) for teaching algorithms and data structures, conducted following the PRISMA guidelines. A structured search across five major academic databases (IEEE Xplore, Scopus, ACM Digital Library, ERIC, and Google Scholar) yielded 1,309 records, of which 20 studies were selected after screening and eligibility assessment. The review examines the types of I-VR applications developed, interaction models and visualization techniques employed, educational impacts reported, and technical and pedagogical challenges identified. Findings reveal that immersive VR consistently enhances engagement, spatial reasoning, and conceptual understanding, particularly for graph-based and hierarchical algorithmic structures. However, evidence for measurable learning gains remains uneven. Significant research gaps are identified for recursion and graph algorithms, including limited empirical validation, absence of longitudinal studies, and insufficient attention to cognitive load. The review highlights the need for theory-driven instructional design and standardized assessment frameworks to advance immersive VR as a pedagogically grounded tool in computer science education.}
+
+\onecolumn \maketitle \normalsize \setcounter{footnote}{0} \vfill
+
+\section{\uppercase{Introduction}}
+\label{sec:introduction}
+
+\noindent Programming and algorithm education present well-documented challenges for learners, stemming from the abstract, dynamic, and procedural nature of computational processes. Core topics such as sorting, searching, recursion, and graph algorithms require learners to mentally simulate dynamic state changes, control flow, and complex structural transformations --- a process that often imposes high cognitive load when taught through static diagrams or code-only representations. Conventional instructional approaches have relied heavily on textual explanations and screen-based visualizations. While algorithm visualization has contributed significantly to making algorithmic processes more accessible, research has shown that passive observation alone does not reliably lead to deeper conceptual understanding \cite{hundhausen2002}.
+
+Immersive virtual reality (I-VR) has emerged as a promising medium for computer science education, enabling learners to interact directly with three-dimensional representations of algorithms and data structures through embodied, spatial action. By allowing learners to manipulate, move, and transform computational elements, immersive VR environments can make algorithmic processes more tangible and observable, supporting both cognitive understanding and affective engagement. Prior systematic reviews of VR in higher education \cite{radianti2020, merchant2014, liu2020} suggest positive effects on engagement and motivation; however, these reviews address VR broadly and do not focus specifically on algorithm visualization or data structure learning.
+
+To date, no comprehensive systematic literature review has been published focusing exclusively on the use of I-VR for teaching algorithms and data structures. Numerous original studies and pilot implementations exist, ranging from journal articles to software prototypes, but they are typically small-scale and conducted in laboratory or research settings, limiting the generalizability of their findings. The present study addresses this gap by conducting a PRISMA-compliant systematic literature review covering the period 2022--2026, examining the current state of research, identifying prevalent approaches and visualization techniques, mapping reported educational outcomes, and highlighting open research questions --- with particular attention to recursion and graph algorithms as cognitively demanding and underexplored topics.
+
+
+\section{\uppercase{Methodology}}
+\label{sec:methodology}
+
+\subsection{Research Questions}
+
+\noindent The following research questions (RQs) guided the systematic review:
+
+\textbf{RQ1:} What types of I-VR applications and immersive environments have been developed for the visualization and teaching of algorithms and data structures?
+
+\textbf{RQ2:} What interaction models and visualization techniques are most frequently employed to facilitate understanding of complex algorithmic processes within immersive settings?
+
+\textbf{RQ3:} What are the reported educational impacts and learning outcomes regarding student engagement and knowledge acquisition?
+
+\textbf{RQ4:} What are the primary technical and pedagogical challenges identified, and what are the suggested directions for future research?
+
+\textbf{RQ5:} What types of immersive VR systems have been proposed or evaluated for teaching algorithms and data structures?
+
+\textbf{RQ6:} Which algorithmic topics are most frequently addressed in immersive VR learning environments?
+
+\textbf{RQ7:} What limitations and research gaps emerge concerning the use of I-VR for teaching recursion and graph algorithms?
+
+\subsection{PRISMA Protocol}
+
+\noindent The methodology follows the PRISMA (Preferred Reporting Items for Systematic Reviews and Meta-Analyses) statement \cite{page2021}, which provides a structured, transparent process for collecting, evaluating, and synthesising scientific literature across the stages of identification, screening, eligibility assessment, and final inclusion. The PRISMA-S reporting guidelines \cite{rethlefsen2021} were additionally followed to ensure transparency and reproducibility in documenting database-specific search queries.
+
+Three categories of publications were considered: (a) empirical studies on VR algorithm visualization environments; (b) proposal and prototype papers on VR algorithm visualization environments; and (c) review or theoretical articles on the use of VR in computer science education.
+
+\subsection{Search Strategy and Databases}
+
+\noindent The literature search was conducted between 10 and 18 January 2026 across five major electronic databases: IEEE Xplore, Scopus, ACM Digital Library, ERIC, and Google Scholar. These databases were selected for their complementary coverage of engineering, computing, educational technology, and interdisciplinary research.
+
+Rather than applying identical search strings across all databases, the search followed an adaptive and iterative approach, in line with methodological recommendations for systematic reviews in software engineering \cite{kitchenham2007, brereton2007}. Queries were formulated and refined according to the indexing mechanisms and retrieval characteristics of each database. The following core search strings were applied:
+
+\begin{itemize}
+  \item (\texttt{"Virtual Reality" OR VR}) AND (\texttt{Algorithm OR "Data Structures"})
+  \item (\texttt{"Virtual Reality" OR VR}) AND (\texttt{Recursion OR Recursive})
+  \item (\texttt{"Virtual Reality" OR VR}) AND (\texttt{Searching OR Sorting})
+  \item (\texttt{"Virtual Reality" OR VR}) AND \texttt{Dijkstra}
+  \item (\texttt{"virtual reality" OR VR}) AND \texttt{Algorithm} AND \texttt{Graph}
+  \item \textbf{(\texttt{"virtual reality" OR VR}) AND \texttt{Algorithm} AND (\texttt{Visualization OR Animation})}
+\end{itemize}
+
+The final query (shown in bold) produced the most appropriate balance between breadth and relevance and was used as the primary corpus for the PRISMA flow diagram and final synthesis. In Scopus, searches were restricted to Title, Abstract, and Keywords fields, with subject area filters applied (Computer Science and Social Sciences). In IEEE Xplore, searches were limited to journal articles. In Google Scholar, the \textit{allintitle} option was used to limit the number of retrieved records.
+
+\subsection{Inclusion and Exclusion Criteria}
+
+\noindent Studies were included if they: explicitly examined I-VR in educational settings; focused on algorithms and/or data structures; presented empirical findings or documented pedagogical design; were peer-reviewed; and were available in full text in English, published between 2022 and 2026. Studies were excluded if they concerned non-immersive technologies, lacked empirical or pedagogical data, or focused broadly on computer science education without reference to algorithms or data structures.
+
+\begin{table}[h]
+\caption{Inclusion and exclusion criteria.}
+\label{tab:criteria}
+\centering
+\small
+\begin{tabular}{|c|p{3.2cm}|p{3.2cm}|}
+  \hline
+  \textbf{S/N} & \textbf{Inclusion} & \textbf{Exclusion} \\
+  \hline
+  1 & Published 2022--2026, in English & Not in English \\
+  \hline
+  2 & Focuses on algorithms / data structures & Unrelated to programming education \\
+  \hline
+  3 & I-VR in educational settings & Non-immersive VR technologies \\
+  \hline
+  4 & Peer-reviewed journal or conference paper & Poster, abstract-only, thesis, editorial \\
+  \hline
+  5 & Full text available & Full text not available \\
+  \hline
+  6 & Empirical or pedagogical data provided & Purely theoretical, no implementation \\
+  \hline
+\end{tabular}
+\end{table}
+
+
+\section{\uppercase{Search Results and Screening}}
+\label{sec:screening}
+
+\subsection{Preliminary Search Results}
+
+\noindent The initial search yielded a total of $N_0 = 1{,}309$ publications (ERIC: 75; IEEE Xplore: 188; Google Scholar: 373; Scopus: 449; ACM Digital Library: 224). Table~\ref{tab:queryresults} reports the number of records retrieved per query per database for the primary queries.
+
+\begin{table}[h]
+\caption{Records retrieved per query across databases (primary queries).}
+\label{tab:queryresults}
+\centering
+\small
+\begin{tabular}{|p{4.2cm}|c|c|c|c|}
+  \hline
+  \textbf{Query} & \textbf{IEEE} & \textbf{Scopus} & \textbf{ERIC} & \textbf{ACM} \\
+  \hline
+  (VR) AND (Algorithm AND "Data Structures") AND Education & 150 & 586 & 9 & -- \\
+  \hline
+  (VR) AND (Sorting OR Searching) & 61 & 82 & 32 & 106 \\
+  \hline
+  (VR) AND Dijkstra & 25 & 10 & 0 & 11 \\
+  \hline
+  (VR) AND (Recursion OR Recursive) & 52 & 84 & 1 & 14 \\
+  \hline
+  \textbf{(VR) AND Algorithm AND (Visualization OR Animation)} & \textbf{188} & \textbf{449} & \textbf{2} & \textbf{209} \\
+  \hline
+\end{tabular}
+\end{table}
+
+\subsection{PRISMA Screening Process}
+
+\noindent Following the removal of 57 duplicate records, $N_1 = 1{,}250$ unique publications were screened by title and abstract. Of these, 1,208 were excluded as clearly outside the scope of the review. The remaining 42 reports were sought for full-text retrieval; 2 could not be retrieved due to unavailability. Full-text screening was performed on 40 articles, of which 20 were excluded (12 systematic literature reviews, 1 MSc thesis, 2 book sections, 3 unplugged/enactive activity papers, 2 tutorials/unpublished research). A final set of \textbf{20 studies} was selected for qualitative synthesis.
+
+Notably, no existing systematic literature review specifically addressing algorithm learning in immersive VR was identified, confirming the gap motivating the present work.
+
+\subsection{Distribution of Selected Studies}
+
+\noindent The 20 included studies were published between 2022 and 2026, with a peak in 2025 (6 publications). The ACM Digital Library was the most prominent source (45\% of the final selection), followed by Google Scholar (30\%). The remaining studies were drawn from Scopus, ERIC, and IEEE Xplore. Germany contributed the largest number of studies, followed by India and Spain. The research predominantly targets higher education (75\%), with a smaller proportion addressing adult/non-education learners (20\%) and secondary education (5\%).
+
+In terms of algorithmic topics, Artificial Neural Networks (25\%) and sorting/graph-based algorithms (20\% each) constitute the most frequently addressed areas. Program animation, data structures, and computational thinking collectively account for approximately 30\% of the corpus, with ray tracing and dimensionality reduction representing specialized emerging topics.
+
+
+\section{\uppercase{Results}}
+\label{sec:results}
+
+\subsection{Key Findings of Included Studies}
+
+\noindent Table~\ref{tab:findings} summarises the key findings of the 20 included studies.
+
+\begin{table*}[t]
+\caption{Key findings of the selected studies.}
+\label{tab:findings}
+\centering
+\small
+\begin{tabular}{|p{4.5cm}|p{11cm}|}
+  \hline
+  \textbf{Author (Year)} & \textbf{Key Findings} \\
+  \hline
+  Haramina et al. (2024) \cite{haramina2024} & High student engagement and enjoyment in VR-based algorithm learning. \\
+  \hline
+  Mukasheva et al. (2023) \cite{mukasheva2023} & VR visualization improved understanding and programming performance. \\
+  \hline
+  Wee et al. (2025) \cite{wee2025} & Students prefer situated and constructivist VR learning environments. \\
+  \hline
+  Unro \& Dengel (2025) \cite{unro2025} & No significant differences between VR and desktop conditions in learning outcomes. \\
+  \hline
+  Kerle-Malcharek et al. (2023) \cite{kerle2023} & No empirical findings reported; extensible framework proposed. \\
+  \hline
+  Hoppe et al. (2025) \cite{hoppe2025} & Mixed Reality supported spatial understanding of abstract concepts. \\
+  \hline
+  Venigalla \& Chimalakonda (2023) \cite{venigalla2023} & Mixed results: slower initial performance but improved conceptual understanding. \\
+  \hline
+  Kiraly et al. (2024) \cite{kiraly2024} & High usability, engagement, and positive learning perception. \\
+  \hline
+  Trindade et al. (2024) \cite{trindade2024} & Statistically significant improvement in understanding via immersive visualization. \\
+  \hline
+  Raut (2025) \cite{raut2025} & AR enhances conceptual understanding and engagement. \\
+  \hline
+  Paredes-Velasco et al. (2023) \cite{paredes2023} & Predominantly positive emotional responses; increased motivation. \\
+  \hline
+  Mishra et al. (2025) \cite{mishra2025} & Maintained optimal performance on mid-range devices. \\
+  \hline
+  Morales-Vega et al. (2024) \cite{morales2024} & Very high usability (SUS 87.65--100); improved comprehension. \\
+  \hline
+  Kellmann et al. (2024) \cite{kellmann2024} & Immersive VR improves spatial understanding of linked data. \\
+  \hline
+  Queck et al. (2022) \cite{queck2022} & VR enhances spatial understanding of neural networks. \\
+  \hline
+  Mohamad (2023) \cite{mohamad2023} & Immersive visualization supports understanding of Python coding concepts. \\
+  \hline
+  Oberhauser (2025) \cite{oberhauser2025} & Scalable VR solution for large artificial neural networks. \\
+  \hline
+  Rivera (2022) \cite{rivera2022} & 3D interactive visualization supports conceptual understanding of ML. \\
+  \hline
+  Wu et al. (2026) \cite{wu2026} & Spatial interaction and movement support coding comprehension. \\
+  \hline
+  Linse et al. (2022) \cite{linse2022} & Effective visualization of large CNNs (e.g., ResNet50); improved interpretability. \\
+  \hline
+\end{tabular}
+\end{table*}
+
+\subsection{RQ1: Types of I-VR Applications}
+
+\noindent The reviewed studies reveal a diverse ecosystem of immersive applications falling into three primary categories: (a) fully immersive VR environments using head-mounted displays (HMDs), which account for 11 of the 20 included studies; (b) semi-immersive or desktop-based 3D environments (1 study); and (c) augmented and mixed-reality systems combining physical and virtual interaction (4 studies). Unity was identified as the standard development engine across almost all reviewed systems, highlighting its dominant role in academic XR prototyping. Fully immersive HMD-based systems dominate recent publications, reflecting the maturation of VR hardware and the increasing availability of standalone headsets. A clear trend toward greater immersion and interactivity is evident across the corpus, with more recent works emphasizing embodied manipulation over passive observation.
+
+\subsection{RQ2: Interaction Models and Visualization Techniques}
+
+\noindent Interaction models are predominantly based on direct manipulation, spatial navigation, and embodied interaction. Learners commonly use hand-tracking or controllers to insert, delete, or traverse nodes in data structures, step through algorithm execution, or modify parameters in real time. A particularly notable approach is \textit{constructive visualization}, in which learners manually move data elements within a virtual memory space to enact algorithmic steps --- for example, performing swaps in bubble sort or constructing graph traversal paths \cite{mukasheva2023}.
+
+Visualization techniques frequently include animated step-by-step execution, color-coded state transitions, spatial separation of data elements, and layered representations for hierarchical structures such as trees and graphs. For graph algorithms and neural-network-inspired structures, three-dimensional node-link representations are dominant. The combination of animation and embodied control consistently appears to support mental model construction and reduce abstraction barriers, particularly for recursive and graph-based processes.
+
+\subsection{RQ3: Educational Impacts and Learning Outcomes}
+
+\noindent The analysis of the 20 included studies reveals a consistent positive impact of immersive technologies on the learning of abstract computing concepts. Improvements are most consistently observed in conceptual understanding and spatial reasoning, particularly for spatially complex topics such as data structures, graph algorithms, ray tracing, and neural networks \cite{trindade2024, morales2024, kellmann2024}.
+
+Engagement and motivation constitute a major finding across the corpus. Most empirical studies report increased enjoyment, positive emotional responses, and high usability scores, frequently exceeding standard System Usability Scale (SUS) benchmarks \cite{morales2024, kiraly2024}. Immersive environments appear to foster active, constructivist learning experiences, with students expressing preference for embodied and situated interaction \cite{wee2025}.
+
+However, learning performance results are not uniformly conclusive. While several studies demonstrate statistically significant improvements in learning outcomes \cite{trindade2024, mukasheva2023}, at least one study reports no significant differences between immersive and desktop conditions \cite{unro2025}. Some results also suggest slower initial task performance when learners first interact with immersive systems, possibly due to novelty effects or interaction complexity \cite{venigalla2023}. These findings suggest that the primary added value of I-VR may lie in deep conceptual understanding rather than procedural speed.
+
+\subsection{RQ4: Technical and Pedagogical Challenges}
+
+\noindent Technical challenges identified across the literature include scalability for large data structures, rendering performance on consumer-grade hardware, accessibility constraints due to cost, and motion-related discomfort. Recent systems demonstrate improved optimization and compatibility with mid-range devices \cite{mishra2025, oberhauser2025}, yet widespread classroom deployment remains constrained by infrastructure requirements.
+
+Pedagogically, the dominant limitations are short intervention durations, small and non-representative sample sizes, and heterogeneous evaluation instruments that prevent meaningful cross-study comparison. The absence of longitudinal studies and standardized assessment frameworks significantly reduces the generalizability of findings. Future research should prioritize controlled experimental designs, long-term impact analysis, and the development of shared evaluation metrics.
+
+\subsection{RQ5: Immersive VR System Types}
+
+\noindent Most proposed systems utilize HMDs combined with controller-based or hand-tracking interaction. Standalone VR headsets are increasingly preferred due to ease of deployment and reduced hardware complexity. A smaller subset incorporates room-scale tracking or collaborative multi-user environments. Systems range from exploratory sandbox environments --- aligned with constructivist instructional philosophies --- to guided instructional modules with structured tasks and embedded feedback, reflecting more scaffolded pedagogical approaches.
+
+\subsection{RQ6: Frequently Addressed Algorithmic Topics}
+
+\noindent Artificial Neural Networks (ANN) constitute the most frequently addressed topic (25\% of included studies), reflecting a current trend toward using immersive technology to explain complex ``black box'' AI systems. Sorting algorithms (20\%) and graph-based algorithms --- specifically Dijkstra's, Prim's, Kruskal's, and BFS (20\%) --- represent the next most prominent categories. Program animation, data structures, and computational thinking collectively account for approximately 30\% of the corpus, while ray tracing and dimensionality reduction represent emerging specialized topics.
+
+Recursive processes are typically embedded within tree-based visualizations rather than treated as standalone conceptual modules. This distribution suggests that immersive VR is primarily leveraged for topics that benefit from three-dimensional spatial representation and dynamic structural visualization, particularly where hierarchical relationships or complex node-link interactions are central to understanding. Simpler linear algorithms appear less frequently, possibly because their abstraction level can be adequately conveyed through traditional 2D visualizations.
+
+\subsection{RQ7: Research Gaps for Recursion and Graph Algorithms}
+
+\noindent Despite being among the most cognitively demanding topics in computer science education, recursion and graph algorithms remain limited and methodologically fragmented in the immersive VR literature. Five key gaps are identified:
+
+\textbf{Limited empirical validation.} A substantial portion of studies present functional prototypes without rigorous experimental validation. Sample sizes are small, control groups are often absent, and interventions are short.
+
+\textbf{Transfer of learning.} Few studies investigate whether improved spatial understanding of recursion or graph traversal translates into code-writing ability or algorithmic problem-solving in conventional environments.
+
+\textbf{Cognitive load.} It remains unclear whether I-VR reduces extraneous cognitive load through spatial externalization or introduces additional load due to navigation complexity. Empirical studies grounded in Cognitive Load Theory are largely absent.
+
+\textbf{Overemphasis on visualization.} Existing implementations prioritize structural visualization but devote less attention to strategic reasoning, such as base-case identification in recursion or complexity analysis in graph traversal.
+
+\textbf{Lack of longitudinal and comparative studies.} Comparative studies between I-VR, 2D algorithm visualization tools, and traditional instruction remain scarce, making it difficult to isolate the specific pedagogical added value of immersion.
+
+
+\section{\uppercase{Discussion}}
+\label{sec:discussion}
+
+\noindent The evidence synthesized across 20 studies confirms that immersive VR offers consistent benefits in engagement, spatial reasoning, and conceptual understanding of abstract computing topics. Its primary contribution appears to lie in enhancing mental model formation for structurally complex, spatially demanding domains such as graph algorithms, data structures, and neural networks. The dominance of ANN-related studies reflects a broader societal interest in making AI systems interpretable and accessible, while the prevalence of sorting and graph algorithm studies confirms that classical CS education topics remain central to immersive learning research.
+
+The field is clearly transitioning from exploratory system design toward more rigorous pedagogical validation. The dominance of prototype studies, the absence of standardized assessment tools, and limited attention to instructional design patterns constrain the generalizability of current findings. Notably, no existing SLR specifically targeting algorithm learning in I-VR was identified during screening, underscoring both the novelty and the timeliness of the present review.
+
+A key observation is that the educational effectiveness of immersive VR does not derive from immersion alone. Its impact depends on sound instructional design that manages cognitive load, scaffolds conceptual progression, and aligns interaction mechanisms with explicit learning objectives. Immersion must function as a pedagogical instrument rather than a purely aesthetic feature. The reviewed studies that report the strongest learning gains are those that couple embodied interaction with structured task sequences and clear feedback mechanisms.
+
+The geographic distribution of studies --- with Germany, India, and Spain as leading contributors --- also reflects the international scope of this research agenda and suggests that immersive algorithm education is not limited to resource-rich institutional contexts, as the increasing availability of standalone VR headsets lowers infrastructure barriers.
+
+
+\section{\uppercase{Conclusions}}
+\label{sec:conclusion}
+
+\noindent This paper presented a PRISMA-compliant systematic literature review of immersive VR for algorithm and data structure education, covering the period 2022--2026. From an initial corpus of 1,309 records retrieved across five major databases, 20 studies were selected through a structured screening process and analyzed across seven research questions.
+
+The review confirms that immersive VR consistently enhances engagement, motivation, and conceptual understanding, particularly for spatially demanding topics such as graph algorithms, neural networks, and data structures. Unity emerged as the de facto development platform, and fully immersive HMD-based systems represent the dominant technological approach. However, evidence for measurable learning gains beyond conceptual understanding remains uneven, and the field is still in a transitional phase from prototype-driven exploration toward rigorous empirical validation.
+
+Significant research gaps were identified for recursion and graph algorithms --- topics that are both cognitively demanding and pedagogically well-suited to immersive spatial representation, yet remain comparatively underexplored. Dijkstra's shortest path algorithm, in particular, is addressed by very few studies despite its prominence in computer science curricula.
+
+Future research should prioritize controlled experimental designs, longitudinal evaluation, standardized assessment instruments, and theory-driven instructional design. Expanding the research scope to include secondary education and investigating the transfer of immersive conceptual understanding to conventional programming performance constitute important directions for advancing the field.
+
+
+\section*{\uppercase{Acknowledgements}}
+
+The authors would like to thank the colleagues and students who contributed through discussions and feedback during the development of this work. Any opinions, findings, and conclusions expressed in this paper are those of the authors.
+
+
+\bibliographystyle{apalike}
+{\small
+\bibliography{slr_references}}
+
+\end{document}
